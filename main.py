@@ -10,6 +10,7 @@ from azure.storage.blob import BlobServiceClient
 from azure.keyvault.secrets import SecretClient
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
+logging.getLogger("azure").setLevel(logging.WARNING)
 logger = logging.getLogger("mlops-api")
 
 app = FastAPI(title="MLOps FastAPI on Azure", version="0.3.0")
