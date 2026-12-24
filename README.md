@@ -42,3 +42,22 @@ When `STORAGE_ACCOUNT_URL` and `KEY_VAULT_URL` are unset, the service runs in lo
 2. GitHub Actions exchanges an OIDC token with Entra ID via `id-github-deploy`.
 3. Docker Buildx builds and pushes an OCI image tagged with `${{ github.sha }}` to ACR.
 4. Azure Container Apps rolls out a new revision pointing to the immutable image tag.
+
+## Infrastructure as Code (Terraform)
+
+All Azure resources (Resource Group, ACR, Storage Account, Key Vault, User-Assigned Managed Identities, OIDC Federated Credential, Least-Privilege RBAC, Log Analytics, and Container Apps) are declaratively defined in `infra/`.
+
+### Provision from scratch
+```bash
+cd infra
+az login
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+terraform init
+terraform plan
+terraform apply
+```
+
+### Tear down ($0 cost)
+```bash
+terraform destroy
+```
